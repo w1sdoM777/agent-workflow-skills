@@ -151,7 +151,7 @@ def build_commands(plan: dict, force_render=None):
             fields = [f"mediaPoolItem=M{mi}", f"trackIndex={at}", "mediaType=2"]
             if end is not None:
                 fields += [f"startFrame={start}", f"endFrame={max(start, end - 1)}"]
-            add(f'R=MP:AppendToTimeline({{{{{ ", ".join(fields) }}}}) '
+            add(f'R=MP:AppendToTimeline({{{{{", ".join(fields)}}}}}) '
                 f'print("ADD {k} audio "..tostring(R and #R).." dur="..tostring(R and R[1] and R[1]:GetDuration()))')
         else:
             fields = [f"mediaPoolItem=M{mi}", f"trackIndex={c['track']}", "mediaType=1"]
@@ -159,13 +159,13 @@ def build_commands(plan: dict, force_render=None):
                 fields += [f"startFrame={start}", f"endFrame={max(start, end - 1)}"]
             elif start:
                 fields += [f"startFrame={start}"]
-            add(f'R=MP:AppendToTimeline({{{{{ ", ".join(fields) }}}}) '
+            add(f'R=MP:AppendToTimeline({{{{{", ".join(fields)}}}}}) '
                 f'print("ADD {k} video "..tostring(R and #R).." dur="..tostring(R and R[1] and R[1]:GetDuration()))')
             if c["audio_track"] is not None:
                 afields = [f"mediaPoolItem=M{mi}", f"trackIndex={c['audio_track']}", "mediaType=2"]
                 if end is not None:
                     afields += [f"startFrame={start}", f"endFrame={max(start, end - 1)}"]
-                add(f'R=MP:AppendToTimeline({{{{{ ", ".join(afields) }}}}) '
+                add(f'R=MP:AppendToTimeline({{{{{", ".join(afields)}}}}}) '
                     f'print("ADD {k} audio "..tostring(R and #R).." dur="..tostring(R and R[1] and R[1]:GetDuration()))')
 
     add('print("TLRANGE "..tostring(TL:GetStartFrame())..".."..tostring(TL:GetEndFrame()).." dur="..tostring(TL:GetEndFrame()-TL:GetStartFrame()))')
