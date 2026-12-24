@@ -1,0 +1,24 @@
+{
+  "project_name": "demo_project",
+  "timeline_name": "main_v1",
+  "timeline": { "width": 1920, "height": 1080, "fps": 25 },
+  "media_dir": "D:/video_project/assets",
+  "media": [],
+  "clips": [
+    { "media": "shot01_intro.mp4", "start": "00:00:00.00", "end": "00:00:05.00", "track": 1, "audio_track": 1 },
+    { "media": "shot02_body.mp4", "start": "00:00:02.00", "end": "00:00:09.00", "track": 1, "audio_track": 1 }
+  ],
+  "markers": [
+    { "frame": 0, "name": "钩子", "note": "开场 3 秒必须抓人", "duration": 75, "color": "Blue" }
+  ],
+  "render": {
+    "target_dir": "D:/video_project/renders",
+    "custom_name": "demo_v1",
+    "width": 1920,
+    "height": 1080,
+    "fps": 25,
+    "format": "mp4",
+    "codec": "H264"
+  },
+  "render_now": false
+}
