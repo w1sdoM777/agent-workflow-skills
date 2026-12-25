@@ -74,7 +74,7 @@ description: 以达芬奇（DaVinci Resolve）为主剪辑软件的端到端视�
 
 ### 5 精剪与包装
 
-- 转场、变速、标题、片头片尾、画中画、多轨：按 `references/feature-map.md` 选通道；API 没有的就走 GUI 或 Fusion。
+- 转场、变速、标题、片头片尾、画中画、多轨：按 `references/feature-map.md` 选通道；API 没有的就走 GUI 或 Fusion。转场/花字/动效先查 `references/motion-and-transitions-library.md`（E-01~E-17 配方，含黑底字卡、关键词弹出、数字滚动、白闪、甩镜、遮罩、Glitch、无缝拉镜、画中画、3D 片头），做完小样把结果回写进库（状态改已实测/补坑）。
 - 字幕：先有逐句文本与时间码 → `scripts/make_srt.py` 生成 UTF-8 SRT → 导入字幕轨 → 调样式；逐条对照口播改错字。
 - 每改完一项，导出当前帧或截图，对照判据打勾。
 
@@ -118,6 +118,7 @@ description: 以达芬奇（DaVinci Resolve）为主剪辑软件的端到端视�
 - `references/edit-grade-playbook.md`：**达芬奇基本套路·上**（2026-12-25 训练）——工作流总览、页面分工、开工设置与代理、剪辑三点编辑/J-L cut/节奏转场、调色七步/节点树/色轮曲线/示波器/色彩管理 RCM 与 CST/LUT/Look 配方/静帧版本。
 - `references/finish-playbook.md`：**达芬奇基本套路·下**（2026-12-25 训练）——字幕轨与 SRT/自动字幕限制、Fairlight 对白处理链与 LUFS 响度、交付码率表与编码选择、免费版 vs Studio 边界、Resolve 21.x 版本要点、翻车清单、来源列表。
 - `references/shortcuts-cn.md`：Windows 默认快捷键速查（中文界面配对：剪辑/修剪/调色节点与静帧/Fairlight/Fusion/交付）。
+- `references/motion-and-transitions-library.md`：**转场与动效库（积累账本）**——BV1WTUrz8E1i 拆片笔记 + 回写格式 + 第一批 17 条效果配方（黑底字卡、关键词弹出花字、数字滚动、白闪、甩镜、遮罩擦除、放大穿越、Glitch、无缝拉镜、画中画/手机样机、3D 卡片翻转、遮幅、打字机、音效卡点、Blender 3D 片头）+ 能力边界。
 - `references/prompt-playbook.md`：镜头卡、视频/图像/配音/BGM/文案提示词模板、风格块库、负向词、提示词自检。
 - `references/qa-and-delivery.md`：验收清单、渲染规格建议、常见失败排查。
 - `scripts/resolve_env.py`：离线环境探测（自动找安装目录/版本，不需要 Resolve）。
