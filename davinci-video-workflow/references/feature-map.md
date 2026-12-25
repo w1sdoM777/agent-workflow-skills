@@ -48,6 +48,8 @@
 
 ## 调色（全部 GUI，Color 页面）
 
+顺序与套路（色彩管理→一级→匹配→二级→Look→质感）、示波器读法、RCM/CST/LUT 规则、Look 配方、快捷键见 `references/edit-grade-playbook.md` §4 与 `references/shortcuts-cn.md` §7。
+
 - 一级校正（曝光/对比/白平衡）、LUT、色彩空间转换（CST）、二级局部、窗口跟踪、镜头匹配（Shot Match）、颗粒/光晕：GUI；API 不提供创意调色接口。
 - 复用调色：Gallery 抓静帧（Grab Still）/ 应用调色（Apply Grade）；PowerGrade 为 `.drx` 静帧。
 - 主体遮罩跟踪：GUI Magic Mask（Studio）。
@@ -55,12 +57,16 @@
 
 ## 音频（GUI，Fairlight 页面）
 
+对白处理链（降噪→高通→压缩→De-Esser→EQ）、音乐电平与 Ducker、LUFS 标准与测量、交付页音频归一见 `references/finish-playbook.md` §6。
+
 - 人声降噪 / 隔离：GUI Inspector > Audio 的 Voice Isolation / Dialogue Leveler（Studio）或 Noise Reduction（Studio）。
 - BGM 自动闪避：GUI Fairlight 侧链或音量关键帧；也可 EXT ffmpeg 预处理。
 - 响度测量：EXT `ffmpeg -i in.mp4 -filter_complex ebur128=peak=true -f null -`，读 Integrated 值，常见目标约 -14 LUFS（按平台要求）。
 - 纯音频导出：GUI Deliver 或 API 渲染设置里只保留音频。
 
 ## 交付（Deliver）
+
+导出参数模板（H.264/H.265 码率表、ProRes 母版、10bit/HDR、字幕烧录与单独文件、范围/入出点检查）见 `references/finish-playbook.md` §7。
 
 - 渲染设置：API `project.SetRenderSettings(dict)`；稳妥做法是先 `GetRenderSettings()` 看本机键，再改 TargetDir / CustomName / SelectAllFrames / FormatWidth / FormatHeight / FrameRate / ExportVideo / ExportAudio / Format / Codec / VideoQuality。
 - 开始渲染：API `AddRenderJob()` → `StartRendering()` → 轮询 `IsRenderingInProgress()` 与 `GetRenderJobStatus(job_id)` 到 Complete。
