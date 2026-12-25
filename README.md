@@ -12,6 +12,11 @@
 覆盖：目标 → 验收判据 → 分镜与提示词 → 环境探测 → 建工程 / 粗剪 / 精剪 / 字幕 / 调色 / 音频 / 渲染 → 逐条验收。
 包含 Resolve 21.1+ 免费版可用的「控制台 Lua」脚本通道：`plan.json` → `scripts/plan_to_lua_console.py` 生成 Lua 命令 → 在 Resolve 的 工作区 > 控制台（F6）逐行粘贴执行。
 
+2026-12-25 训练补充（网络资料交叉整理，非本机逐项实测）：
+- `references/edit-grade-playbook.md`：达芬奇基本套路·上——工作流总览、页面分工、剪辑套路（三点编辑 / J-L cut / 节奏转场）、调色七步、节点树、示波器、色彩管理（RCM / CST / LUT）、Look 配方、静帧与版本。
+- `references/finish-playbook.md`：达芬奇基本套路·下——字幕与标题、Fairlight 对白链与 LUFS 响度、交付码率与编码、免费版 vs Studio 边界、Resolve 21.x 版本要点、翻车清单、来源。
+- `references/shortcuts-cn.md`：Windows 默认快捷键速查（剪辑 / 修剪 / 调色节点 / Fairlight / Fusion / 交付）。
+
 ## 安装
 
 把需要的 skill 文件夹整个复制到豆包技能目录（例如工作区 `.user_skills/` 或 `.skills/`），重新打开会话即可识别。
