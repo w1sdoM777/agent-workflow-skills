@@ -1,4 +1,4 @@
-# doubao-skills
+# agent-workflow-skills
 
 豆包 / 办公模式自建的 Agent Skill 合集。
 
