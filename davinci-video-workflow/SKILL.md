@@ -1,6 +1,6 @@
 ---
 name: davinci-video-workflow
-description: 以达芬奇（DaVinci Resolve）为主剪辑软件的端到端视频剪辑工作流技能。当用户给出模糊或明确的视频目标（如“把这个剪成成片”“按某风格重剪”“加字幕、配乐、片头片尾、调色、导出”），提供素材或脚本并要求你写分镜与提示词、自己完成剪辑交付，或询问达芬奇某功能怎么操作、脚本/API 怎么用时使用。覆盖：目标→验收判据→分镜与提示词→环境探测→建工程/粗剪/精剪/字幕/调色/音频/渲染→逐条验收；含免费版 21.1+ 的“控制台 Lua”脚本通道（plan.json→Lua 命令）。
+description: 以达芬奇（DaVinci Resolve）为主剪辑软件的端到端视频剪辑工作流技能。当用户给出模糊或明确的视频目标（如“把这个剪成成片”“按某风格重剪”“加字幕、配乐、片头片尾、调色、导出”），提供素材或脚本并要求你写分镜与提示词、自己完成剪辑交付，或询问达芬奇某功能怎么操作、剪辑/调色套路、脚本/API 怎么用时使用。覆盖：目标→验收判据→分镜与提示词→环境探测→建工程/粗剪/精剪/字幕/调色/音频/渲染→逐条验收；含免费版 21.1+ 的“控制台 Lua”脚本通道（plan.json→Lua 命令），以及 2026-12 训练的剪辑-调色-音频-交付方法论与 Windows 快捷键速查。
 ---
 
 # DaVinci 视频剪辑工作流
@@ -15,6 +15,7 @@ description: 以达芬奇（DaVinci Resolve）为主剪辑软件的端到端视�
 - 工具链：`plan.json` → `scripts/plan_to_lua_console.py --out cmds.lua` → 逐行粘进控制台（每行带 print 回显）→ 建工程/时间线/标记 → 渲染 → 交付页出片。已实测 20 条命令端到端跑通并产出 9.0s 1920×1080 H.264+AAC MP4。
 - 测试工程 `dv_skill_probe_2026-12-24` 与素材/产物留在 `C:\Users\Public\dv_probe\`。
 - 想知道“每个脚本怎么用、什么效果”，先看 `references/console-cookbook.md` 第一节。
+- 方法论已做 2026-12-25 网络训练（官方手册要点 + 多来源教程交叉验证，非本机逐项实测，标「以本机为准」）：剪辑套路、调色七步与节点/示波器/色彩管理/Look 配方见 `references/edit-grade-playbook.md`；字幕、Fairlight 音频链与响度、交付码率、免费版 vs Studio 边界、版本要点见 `references/finish-playbook.md`；Windows 快捷键速查看 `references/shortcuts-cn.md`。
 
 ## 铁律
 
@@ -79,8 +80,9 @@ description: 以达芬奇（DaVinci Resolve）为主剪辑软件的端到端视�
 
 ### 6 调色与音频（GUI）
 
-- 调色顺序：一级校正（曝光/对比/白平衡）→ 统一（CST/LUT）→ 二级局部（窗口/跟踪）→ 风格（颗粒/光晕）。用示波器判断，不凭感觉。
-- 音频顺序：对白清晰度 → 降噪/人声隔离（先确认是否 Studio）→ 电平与响度 → BGM 闪避 → 淡入淡出。
+- 调色顺序：先定色彩管理（RCM 或 CST 三明治，二选一别双重转换）→ 一级校正（曝光/对比/白平衡/饱和）→ 镜头匹配 → 二级局部（窗口/限定器/跟踪）→ Look（独立节点可旁路）→ 质感收尾（颗粒/光晕/锐化）。用示波器判断（波形/Parade/矢量/肤色线是指南），不凭感觉。节点一节点一件事并命名（Alt+S 串行、Alt+P 并行、Alt+O Outside）。完整套路与 Look 配方见 `references/edit-grade-playbook.md` §4。
+- 音频顺序：对白清晰度（降噪→高通→减箱音→压缩→去齿音→提清晰）→ 音效 → BGM 闪避（Ducker/关键帧）→ 响度（Integrated LUFS + True Peak，YouTube 参照 -14 LUFS/-1 dBTP，交付文档优先；交付页 Optimize to Standard 只是最后一步）→ 淡入淡出。见 `references/finish-playbook.md` §6。
+- 字幕：免费版手工/SRT 导入（`scripts/make_srt.py`）；自动字幕与 AI 功能属 Studio；交付页 字幕设置 选 单独文件/烧录。见 `references/finish-playbook.md` §5。
 - 验证：抽 3 张代表帧截图；有 ffmpeg 时测响度（`ffmpeg -i x.mp4 -filter_complex ebur128=peak=true -f null -`）；回听是否有爆音或截断。
 
 ### 7 渲染交付
@@ -113,6 +115,9 @@ description: 以达芬奇（DaVinci Resolve）为主剪辑软件的端到端视�
 - `references/resolve-scripting.md`：本机实测环境（§0 免费版 21.2.2.9）、路径与开关、Studio 外部 Python 模板、控制台 Lua 操作要点、实测 API 清单、AppendToTimeline 坑位、渲染实测、日志/保存/导出。
 - `references/console-cookbook.md`：**每个脚本怎么用/什么效果**（本机实测记录）、控制台 Lua 常用片段与实测回显、PowerShell+Win32 自动化要点、尚未实测清单。
 - `references/feature-map.md`：达芬奇功能路由表（意图 → 页面 → 通道 → 做法 → 验证 → 降级）。
+- `references/edit-grade-playbook.md`：**达芬奇基本套路·上**（2026-12-25 训练）——工作流总览、页面分工、开工设置与代理、剪辑三点编辑/J-L cut/节奏转场、调色七步/节点树/色轮曲线/示波器/色彩管理 RCM 与 CST/LUT/Look 配方/静帧版本。
+- `references/finish-playbook.md`：**达芬奇基本套路·下**（2026-12-25 训练）——字幕轨与 SRT/自动字幕限制、Fairlight 对白处理链与 LUFS 响度、交付码率表与编码选择、免费版 vs Studio 边界、Resolve 21.x 版本要点、翻车清单、来源列表。
+- `references/shortcuts-cn.md`：Windows 默认快捷键速查（中文界面配对：剪辑/修剪/调色节点与静帧/Fairlight/Fusion/交付）。
 - `references/prompt-playbook.md`：镜头卡、视频/图像/配音/BGM/文案提示词模板、风格块库、负向词、提示词自检。
 - `references/qa-and-delivery.md`：验收清单、渲染规格建议、常见失败排查。
 - `scripts/resolve_env.py`：离线环境探测（自动找安装目录/版本，不需要 Resolve）。
