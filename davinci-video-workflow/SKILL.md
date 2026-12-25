@@ -1,6 +1,6 @@
 ---
 name: davinci-video-workflow
-description: 以达芬奇（DaVinci Resolve）为主剪辑软件的端到端视频剪辑工作流技能。当用户给出模糊或明确的视频目标（如“把这个剪成成片”“按某风格重剪”“加字幕、配乐、片头片尾、调色、导出”），提供素材或脚本并要求你写分镜与提示词、自己完成剪辑交付，或询问达芬奇某功能怎么操作、剪辑/调色套路、脚本/API 怎么用时使用。覆盖：目标→验收判据→分镜与提示词→环境探测→建工程/粗剪/精剪/字幕/调色/音频/渲染→逐条验收；含免费版 21.1+ 的“控制台 Lua”脚本通道（plan.json→Lua 命令），以及 2026-12 训练的剪辑-调色-音频-交付方法论与 Windows 快捷键速查。
+description: 以达芬奇（DaVinci Resolve）为主剪辑软件的端到端视频剪辑工作流技能。当用户给出模糊或明确的视频目标（如“把这个剪成成片”“按某风格重剪”“加字幕、配乐、片头片尾、调色、导出”），提供素材或脚本并要求你写分镜与提示词、自己完成剪辑交付，或询问达芬奇某功能怎么操作、剪辑/调色套路、脚本/API 怎么用时使用。覆盖：目标→验收判据→分镜与提示词→环境探测→建工程/粗剪/精剪/字幕/调色/音频/渲染→逐条验收；含免费版 21.1+ 的“控制台 Lua”脚本通道（plan.json→Lua 命令），以及 2026-12 训练的剪辑-调色-音频-交付方法论、Windows 快捷键速查、转场与动效库、AE 转场动画与剪辑技巧对照。
 ---
 
 # DaVinci 视频剪辑工作流
@@ -74,7 +74,7 @@ description: 以达芬奇（DaVinci Resolve）为主剪辑软件的端到端视�
 
 ### 5 精剪与包装
 
-- 转场、变速、标题、片头片尾、画中画、多轨：按 `references/feature-map.md` 选通道；API 没有的就走 GUI 或 Fusion。转场/花字/动效先查 `references/motion-and-transitions-library.md`（E-01~E-17 配方，含黑底字卡、关键词弹出、数字滚动、白闪、甩镜、遮罩、Glitch、无缝拉镜、画中画、3D 片头），做完小样把结果回写进库（状态改已实测/补坑）。
+- 转场、变速、标题、片头片尾、画中画、多轨：按 `references/feature-map.md` 选通道；API 没有的就走 GUI 或 Fusion。转场/花字/动效先查 `references/motion-and-transitions-library.md`（E-01~E-17 配方，含黑底字卡、关键词弹出、数字滚动、白闪、甩镜、遮罩、Glitch、无缝拉镜、画中画、3D 片头）；需要 AE 选型/更全的转场与剪辑技巧时查 `references/ae-transitions-and-editing-playbook.md`（A-01~A-20 配方 + J/L cut/剪辑点/节奏 + Resolve/Fusion 对照）。做完小样把结果回写进库（状态改已实测/补坑）。
 - 字幕：先有逐句文本与时间码 → `scripts/make_srt.py` 生成 UTF-8 SRT → 导入字幕轨 → 调样式；逐条对照口播改错字。
 - 每改完一项，导出当前帧或截图，对照判据打勾。
 
@@ -119,6 +119,7 @@ description: 以达芬奇（DaVinci Resolve）为主剪辑软件的端到端视�
 - `references/finish-playbook.md`：**达芬奇基本套路·下**（2026-12-25 训练）——字幕轨与 SRT/自动字幕限制、Fairlight 对白处理链与 LUFS 响度、交付码率表与编码选择、免费版 vs Studio 边界、Resolve 21.x 版本要点、翻车清单、来源列表。
 - `references/shortcuts-cn.md`：Windows 默认快捷键速查（中文界面配对：剪辑/修剪/调色节点与静帧/Fairlight/Fusion/交付）。
 - `references/motion-and-transitions-library.md`：**转场与动效库（积累账本）**——BV1WTUrz8E1i 拆片笔记 + 回写格式 + 第一批 17 条效果配方（黑底字卡、关键词弹出花字、数字滚动、白闪、甩镜、遮罩擦除、放大穿越、Glitch、无缝拉镜、画中画/手机样机、3D 卡片翻转、遮幅、打字机、音效卡点、Blender 3D 片头）+ 能力边界。
+- `references/ae-transitions-and-editing-playbook.md`：**AE 转场动画与剪辑技巧积累**（2026-12-25 网络训练，未在本机 AE 实测）——转场选型决策、参数基线、关键帧/速度曲线/运动模糊/表达式基本功、A-01~A-20 配方（推近、甩镜、形状/蒙版擦除、Luma Matte、内置 Wipe、Gradient Wipe、Card Wipe、Fast Box Blur、闪白、Glitch、遮挡、Match Cut、3D 相机、速度坡道、动态文字、湍流、分屏、径向模糊、无缝循环）、剪辑点/J-L cut/节奏/音效/叙事包装、AE→DaVinci/Fusion 对照与来源。
 - `references/prompt-playbook.md`：镜头卡、视频/图像/配音/BGM/文案提示词模板、风格块库、负向词、提示词自检。
 - `references/qa-and-delivery.md`：验收清单、渲染规格建议、常见失败排查。
 - `scripts/resolve_env.py`：离线环境探测（自动找安装目录/版本，不需要 Resolve）。
